@@ -32,3 +32,4 @@ includes:
     - test_flash_page_prog/test_flash_page_prog.yaml
     - test_flash_sec_erase/test_flash_sec_erase.yaml
     - floating_point_test/floating_point_test.yaml
+    - snn_wishbone_test/snn_wishbone_test.yaml

@@ -14,3 +14,4 @@ from user_proj_tests.caravel_wildcat_comm_test.caravel_wildcat_comm_test import 
 from user_proj_tests.test_flash_page_prog.test_flash_page_prog import test_flash_page_prog
 from user_proj_tests.test_flash_sec_erase.test_flash_sec_erase import test_flash_sec_erase
 from user_proj_tests.floating_point_test.floating_point_test import floating_point_test
+from user_proj_tests.snn_wishbone_test.snn_wishbone_test import snn_wishbone_test

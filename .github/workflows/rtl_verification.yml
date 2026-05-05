@@ -96,17 +96,25 @@ jobs:
 
       - name: Run RTL Verification
         run: |
-          cf verify --all
+          cf verify --all 2>&1 | tee verify.log
 
       - name: Check for compilation errors
         run: |
-          rm /home/runner/work/dtu-soc-2026/dtu-soc-2026/verilog/dv/cocotb/sim/run_*/ -r
-          if cf verify --all | grep "Error"; then 
+          shopt -s nullglob
+          comp_logs=("$GITHUB_WORKSPACE"/verilog/dv/cocotb/sim/run_*/RTL-compilation/compilation.log)
+
+          if grep -q "Error" verify.log || { (( ${#comp_logs[@]} > 0 )) && grep -q "Error" "${comp_logs[@]}"; }; then
             echo "Compilation failed"
             echo "Printing compilation log"
-            cat /home/runner/work/dtu-soc-2026/dtu-soc-2026/verilog/dv/cocotb/sim/run_*/RTL-compilation/compilation.log
+            for log in "${comp_logs[@]}"; do
+              echo "--- ${log} ---"
+              cat "${log}"
+            done
             echo "Printing firmware log"
-            cat /home/runner/work/dtu-soc-2026/dtu-soc-2026/verilog/dv/cocotb/sim/run_*/*/firmware.log
+            for log in "$GITHUB_WORKSPACE"/verilog/dv/cocotb/sim/run_*/*/firmware.log; do
+              echo "--- ${log} ---"
+              cat "${log}"
+            done
             exit 1
           else
             echo "Compilation succeeded"
@@ -114,7 +122,7 @@ jobs:
 
       - name: Check for failed test
         run: |
-          if cf verify --all | grep "Fail:"; then 
+          if grep -q "Fail:" verify.log; then
             echo "RTL Verification failed"
             exit 1
           else

@@ -12,7 +12,7 @@
         0,
         0,
         2500,
-        2100
+        2500
     ],
 
 
@@ -165,7 +165,6 @@
         "wc.rayController.pf.mem vccd1 vssd1 vccd1 vssd1"
     ]
 }
-
 
 
 
